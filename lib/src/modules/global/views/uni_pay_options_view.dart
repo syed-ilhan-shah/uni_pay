@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:uni_pay/src/constant/path.dart';
 import 'package:uni_pay/src/constant/uni_text.dart';
@@ -11,7 +9,6 @@ import 'package:uni_pay/src/views/design_system.dart';
 import 'package:uni_pay/uni_pay.dart';
 
 import '../../../theme/colors.dart';
-import '../../moyasar/views/uni_pay_moyasar_view.dart';
 import '../widgets/payment_tile.dart';
 import '../widgets/secure_text.dart';
 
@@ -58,17 +55,6 @@ class _UniPayPaymentOptionsViewState extends State<UniPayPaymentOptionsView> {
                         subTitle: uniPayTheme.headerSubtitle ??
                             UniPayText.selectYourPaymentMethod,
                       ),
-                    ),
-
-                    /// Apple Pay View
-                    if (Platform.isIOS && paymentMethods.isApplePay)
-                      const UniApplePay(),
-
-                    // Card payment option
-                    PaymentOptionTileCard(
-                      isSelected: paymentMethod.isCard,
-                      paymentMethod: UniPayPaymentMethods.card,
-                      title: uniPayTheme.creditCardHeaderTitle,
                     ),
 
                     // Tabby payment option
@@ -133,10 +119,6 @@ class _UniPayPaymentOptionsViewState extends State<UniPayPaymentOptionsView> {
                   // else if (paymentMethod.isTabby) {
                   //   context.uniPush(const UniPayTabby(isFromRoot: false));
                   // }
-                  // Go to Moyasar view
-                  else if (paymentMethod.isCard) {
-                    context.uniPush(const UniPayCard(isFromRoot: false));
-                  }
                 },
               ),
             ),

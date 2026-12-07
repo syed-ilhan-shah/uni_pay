@@ -3,7 +3,6 @@ import 'package:uni_pay/src/modules/global/views/uni_pay_options_view.dart';
 import 'package:uni_pay/src/utils/extension.dart';
 
 import '../../../uni_pay.dart';
-import '../../modules/moyasar/views/uni_pay_moyasar_view.dart';
 
 import '../../core/controllers/uni_pay_controller.dart';
 import '../../utils/extension/size_extension.dart';
@@ -52,15 +51,8 @@ class _UniPayViewHandlerState extends State<UniPayViewHandler> {
     else if (isSingleGatewayPayment && paymentMethods.first.isTabby) {
       // context.uniPushReplacement(const UniPayTabby());
     }
-    // Case 3: Moyasar checkout
-    else if ((isSingleGatewayPayment && paymentMethods.first.isMoyasar) ||
-        (paymentMethods.length == 2 &&
-            !paymentMethods.isTamaraGateway &&
-            !paymentMethods.isTabbyGateway)) {
-      context.uniPushReplacement(const UniPayCard());
-    }
 
-    // Case 4: Modern UI with all payment methods
+    // Case 3: Modern UI with all payment methods
     else if (uniPayData.uniPayThemeData.uiType.isModernUI) {
       context.uniPushReplacement(UniPayPaymentOptionsView(child: widget.child));
     }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:uni_pay/uni_pay.dart';
 
-import '../../modules/moyasar/core/services/uni_moyasar.dart';
 import '../../modules/tamara/views/widget/tamara_campaign.dart';
 import '../../core/controllers/uni_pay_controller.dart';
 import '../controllers/web_view_controller.dart';
@@ -67,24 +66,4 @@ class UniPayServices {
   // static void initializeTabbySDK({TabbyCredential? credentials}) {
   //   return UniTabbyServices.initTabbySDK(credentials);
   // }
-
-  // ----------------- Moyasar related sevices ----------------- //
-
-  /// Get the payment by [transaction id] from the `moyasar` gateway.
-  static Future<UniPayResponse> getMoyasarPaymentByTransactionId({
-    required MoyasarCredential credential,
-    required String transactionId,
-  }) async {
-    return UniPayMoyasarGateway.getTrxnById(
-        credential: credential, trxnId: transactionId);
-  }
-
-  ///* Get the payment by meta-data, this specific method is used for Moyasar payment gateway only
-  static Future<UniPayResponse> getMoyasarPaymentByMetaDataOrderId({
-    required MoyasarCredential credential,
-    required String orderId,
-  }) async {
-    return UniPayMoyasarGateway.searchPaymentByMetaData(
-        credential: credential, orderId: orderId);
-  }
 }

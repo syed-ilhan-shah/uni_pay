@@ -39,23 +39,6 @@ class _PaymentViewState extends State<PaymentView> {
       context: context,
       uniPayData: uniPayData,
     );
-
-    // ----- Standalone Apple Pay view ----- //
-    // return _applePayOnlyView();
-  }
-
-  // To show the Apple Pay only view
-  // ignore: unused_element
-  Widget _applePayOnlyView() {
-    return Scaffold(
-      appBar: AppBar(title: const Text("UniPay Example")),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          UniApplePay(context: context),
-        ],
-      ),
-    );
   }
 }
 

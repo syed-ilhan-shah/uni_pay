@@ -30,9 +30,6 @@ dependencies:
   #* Netowrk and http calls
   http: ^1.2.0
 
-  #* Moyasar payment gateway
-  moyasar: ^2.1.0
-
   #* UI and UX related
   lottie: ^3.1.2
 
@@ -41,7 +38,7 @@ dependencies:
   # tabby_flutter_inapp_sdk: ^1.11.0
 
   #* Webview
-  flutter_inappwebview: ^6.1.5
+  flutter_inappwebview: ^6.2.0-beta.3
 
 dev_dependencies:
   flutter_test:

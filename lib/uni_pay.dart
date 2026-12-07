@@ -42,9 +42,6 @@ export 'src/utils/uni_enums.dart';
 /// Views - Main view to process the payment with different payment gateways
 export 'src/views/uni_pay_view.dart';
 
-/// Uni Apple Pay
-export 'src/modules/applepay/uni_apple_pay.dart';
-
 /// Core services used to process the payment
 export 'src/core/services/uni_pay_services.dart';
 

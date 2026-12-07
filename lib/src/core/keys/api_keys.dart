@@ -1,5 +1,4 @@
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:moyasar/moyasar.dart';
 import 'package:uni_pay/src/modules/tamara/core/models/tamara_snippet.dart';
 import 'package:uni_pay/src/utils/extension.dart';
 
@@ -25,27 +24,6 @@ class ApiKeys {
   static Map<String, String> get tamaraHeaders => UniPayControllers
       .uniPayData.credentials.tamaraCredential!.token.tamaraHeaders;
 
-  ///* Process payment --------------------------------
-  static PaymentConfig get moyasarPaymentConfig {
-    final uniPayData = UniPayControllers.uniPayData;
-    PaymentConfig config = PaymentConfig(
-      publishableApiKey:
-          uniPayData.credentials.moyasarCredential!.publishableKey,
-      amount: UniPayControllers
-          .uniPayData.orderInfo.transactionAmount.totalAmount.amountInHalala,
-      description: uniPayData.orderInfo.description,
-      applePay: ApplePayConfig(
-        manual: false,
-        saveCard: false,
-        label: uniPayData.appName,
-        merchantId: uniPayData.credentials.applePayMerchantIdentifier,
-      ),
-      metadata:
-          uniPayData.metaData ?? {"orderId": uniPayData.orderInfo.orderId},
-    );
-    return config;
-  }
-
   ///* Web view options
   static InAppWebViewSettings webViewGroupOptions = InAppWebViewSettings(
     disableDefaultErrorPage: true,
@@ -61,10 +39,6 @@ class ApiKeys {
   //   ios: IOSInAppWebViewOptions(
   //       applePayAPIEnabled: true, allowsInlineMediaPlayback: true),
   // );
-
-  ///* Moyasar
-  static String moyasarBaseUrl = "https://api.moyasar.com/v1";
-  static String moyasarPaymentsUrl = "$moyasarBaseUrl/payments";
 
   ///  ------------ Tabby ---------------- ///
   /// Get the tabby base Url

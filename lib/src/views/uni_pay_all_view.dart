@@ -1,13 +1,9 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:uni_pay/src/utils/extension.dart';
 
 import '../../uni_pay.dart';
 import '../constant/uni_text.dart';
 
-import '../modules/moyasar/views/moyasar_card_widget.dart';
-import '../modules/moyasar/views/uni_pay_moyasar_view.dart';
 import '../core/controllers/uni_pay_controller.dart';
 import 'design_system.dart';
 
@@ -45,21 +41,6 @@ class _UniPayGatewayViewState extends State<UniPayGatewayView> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                /// Apple Pay View
-                if (Platform.isIOS && paymentMethods.isApplePay) ...[
-                  const UniApplePay(),
-                  30.vs,
-                ],
-                // Moyasar View
-                CardPaymentWidget(
-                  widgetData: WidgetData(
-                    currentStatus: uniPayPaymentMethods.isCard,
-                    locale: UniPayControllers.uniPayData.locale,
-                    onChange: (s) => UniPayControllers.changePaymentMethod(
-                        UniPayPaymentMethods.card),
-                  ),
-                ),
-
                 // Tamara View
                 if (paymentMethods.isTamaraGateway) ...[
                   const Divider(),
@@ -111,10 +92,6 @@ class _UniPayGatewayViewState extends State<UniPayGatewayView> {
                     // else if (uniPayPaymentMethods.isTabby) {
                     //   context.uniPush(const UniPayTabby(isFromRoot: false));
                     // }
-                    // Go to Moyasar view
-                    else if (uniPayPaymentMethods.isCard) {
-                      context.uniPush(const UniPayCard(isFromRoot: false));
-                    }
                   },
                 ),
               ],
